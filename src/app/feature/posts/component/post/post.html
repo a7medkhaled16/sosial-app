@@ -1,0 +1,59 @@
+<section class="p-4">
+    <div class="post-header">
+        <div class="d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center">
+        <div class="img">
+        <img src="/images/profile.png" width="40px" alt="">
+        </div>
+        <div class="ms-2">
+            <h5>{{post.user.name}}</h5>
+            
+            <span>{{post.createdAt | date }}</span>
+        </div>
+    </div>
+    <div class="me-3">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-three-dots" viewBox="0 0 16 16">
+  <path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/>
+</svg>
+    </div>
+</div>
+    </div>
+    <div class="post-body my-3">
+        <p>{{post.body}}</p>
+        <img [src]="post.image" class="w-100 rounded" alt="">
+    </div>
+
+        <a href="#" class="mb-2">show All comments</a>
+
+    @for (comment of post.comments; track $index) {
+        <div class="post-footer my-4 comment p-3 rounded">
+        <div class="d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center">
+        <div class="img">
+        <img src="/images/profile.png" width="40px" alt="">
+        </div>
+        <div class="ms-2 d-flex">
+            <h5 class="mx-2">{{comment.commentCreator.name}}</h5>
+            <span>{{comment.createdAt | date}}</span>
+        </div>
+    </div>
+    <div class="me-3">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-three-dots" viewBox="0 0 16 16">
+  <path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/>
+</svg>
+    </div>
+</div>
+<div class="my-2">
+
+    <p>{{comment.content}}</p>
+</div>
+
+    </div>
+    }
+    
+     <div >
+   <app-comments [postid]="post._id" (commentAdded)="onCommentAdded($event)" />
+</div>
+
+   
+</section>

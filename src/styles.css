@@ -1,1 +1,33 @@
 /* You can add global styles to this file, and also import other style files */
+body{
+  background-color: rgba(185, 181, 181, 0.207);
+}
+
+.main-color{
+    color: #1d4ed8;
+}
+.main-bg{
+    background-color: #a9bffa50;
+}
+.top {
+  top: 3.9rem; 
+}
+.margin{
+margin-top: 200px;
+}
+.dropdown-toggle::after {
+  display: none;
+}
+.posts-content{
+  max-width: 700px;
+}
+.comment{
+  background-color: #c6c6c6;
+}
+.upload-box {
+  border: 2px dashed #c7c7c7;
+  padding: 40px;
+  text-align: center;
+  cursor: pointer;
+  display: block;
+}

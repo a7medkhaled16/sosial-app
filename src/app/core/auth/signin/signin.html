@@ -1,0 +1,36 @@
+<div class="container margin bg-red shadow-lg w-50 p-4">
+    <h2 class="text-4xl fw-bold">Login Now:-</h2>
+    <form  [formGroup]="authForm" (ngSubmit)="sumbite()" class="position-relative mt-4">
+    
+    <input formControlName="email" type="email" id="email" class="form-control"
+    placeholder="Enter your email..."/>  <br/>
+    <!-- <app-validationcomponent [controls]="authForm.get('email')" />   -->
+
+    
+    <input formControlName="password" 
+    [type]="isShowpassword?'password':'text'"  class="form-control" id="password" placeholder="Enter your password..."/>
+    <button type="button" class="position-absolute  top end-0 me-1 cursor-pointer btn" (click)="showpassword()"><i class="fa-solid fa-eye"></i></button>
+    <!-- <app-validationcomponent [controls]="authForm.get('password')" />   -->
+    
+
+    
+    <button [disabled]="authForm.invalid || !isloading" type="submit" class="bg-success text-white my-2 cursor-pointer btn" >
+        @if (isloading) {
+            login
+        }@else{
+            loading.....
+        }
+        
+    </button>
+    
+    @if (errorMsg) {
+        <div class="p-4 mb-4 text-danger rounded-lg" role="alert">
+  {{errorMsg}}
+</div>
+    }
+    </form>
+  
+</div>
+
+
+

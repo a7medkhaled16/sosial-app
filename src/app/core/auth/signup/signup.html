@@ -1,0 +1,42 @@
+<div class="container mx-auto my-10 w-50 mt-5 p-5 rounded shadow-lg">
+    <h2 class="fw-bold">Signup Now:-</h2>
+    <form [formGroup]="authForm" (ngSubmit)="sumbite()" >
+        
+    <input formControlName="name" type="text" id="name" class="form-control my-3" placeholder="Enter your name..."/>
+    <!-- <app-validationcomponent [controls]="authForm.get('name')" />   -->
+
+    <input formControlName="email" type="email" id="email" class="form-control my-3" placeholder="Enter your email..."/>
+    <!-- <app-validationcomponent [controls]="authForm.get('email')" />   -->
+
+    <input formControlName="password" type="password" id="password" class="form-control my-3" placeholder="Enter your password..."/>
+    <!-- <app-validationcomponent [controls]="authForm.get('password')" />   -->
+
+    <input formControlName="rePassword" type="password" id="rePassword" class="form-control my-3" placeholder="Enter your rePassword..."/>
+    <!-- <app-validationcomponent [controls]="authForm" />   -->
+
+    <input formControlName="dateOfBirth" type="date" id="dateOfBirth" class="form-control my-3" placeholder="Date Of Birth"/>
+
+    <input formControlName="gender" type="text" id="gender" class="form-control my-3" placeholder="gender"/>
+
+
+    
+    <button [disabled]="authForm.invalid || !isloading" type="submit" class="bg-success text-white btn" >
+        @if (isloading) {
+            submite
+        }@else{
+            loading.....
+        }
+        
+    </button>
+    
+    @if (errorMsg) {
+        <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
+  {{errorMsg}}
+</div>
+    }
+    </form>
+  
+</div>
+
+
+

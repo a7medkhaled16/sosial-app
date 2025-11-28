@@ -1,0 +1,32 @@
+<nav class="navbar navbar-expand-lg main-bg text-white">
+  <div class="container">
+    
+    <a class="navbar-brand main-color text-2xl fw-bold" routerLink="/">Social App</a>
+
+    <!-- Toggle button -->
+    <button class="navbar-toggler" type="button" (click)="isCollapsed = !isCollapsed">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible area -->
+    <div [ngbCollapse]="isCollapsed" class="navbar-collapse">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+        <!-- Dropdown -->
+        <li ngbDropdown class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" ngbDropdownToggle>
+            <img src="/images/profile.png" width="40" alt="">
+          </a>
+
+          <ul ngbDropdownMenu class="dropdown-menu">
+            <li><a routerLink="/" ngbDropdownItem>setting</a></li>
+            <li><a routerLink="/" ngbDropdownItem>Logout</a></li>
+            
+          </ul>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>
