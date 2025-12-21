@@ -2,13 +2,13 @@
 import { Component, inject } from '@angular/core';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Authservice } from '../service/authservice';
 // import { Validationcomponent } from '../../../../shared/component/validationcomponent/validationcomponent';
 
 @Component({
   selector: 'app-signin',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './signin.html',
   styleUrl: './signin.css',
 })
@@ -30,10 +30,7 @@ export class Signin {
       this.isloading=false
       if(this.authForm.valid || !this.isloading){
         console.log(this.authForm.value);}
-      // }else{
-      //   this.authForm.get('rePassword')?.setValue("")
-      //   this.authForm.markAllAsTouched()
-      // }
+    
   
       this.authservice.login(this.authForm.value).subscribe({
       next:(res)=>{

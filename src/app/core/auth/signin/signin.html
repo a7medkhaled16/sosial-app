@@ -14,7 +14,8 @@
     
 
     
-    <button [disabled]="authForm.invalid || !isloading" type="submit" class="bg-success text-white my-2 cursor-pointer btn" >
+   <div>
+     <button [disabled]="authForm.invalid || !isloading" type="submit" class="bg-success text-white my-2 cursor-pointer btn" >
         @if (isloading) {
             login
         }@else{
@@ -22,6 +23,8 @@
         }
         
     </button>
+
+   </div>
     
     @if (errorMsg) {
         <div class="p-4 mb-4 text-danger rounded-lg" role="alert">
@@ -30,6 +33,11 @@
     }
     </form>
   
+</div>
+<div class="container my-2 d-flex justify-content-between w-50">
+    <p></p>
+    <button routerLink="/signup" class="bg-success text-white my-2 cursor-pointer btn mx-5">Sign up</button>
+
 </div>
 
 

@@ -3,7 +3,7 @@ import { Authlayout } from './core/layouts/authlayout/authlayout';
 import { Signin } from './core/auth/signin/signin';
 import { Signup } from './core/auth/signup/signup';
 import { Mainlayout } from './core/layouts/mainlayout/mainlayout';
-import { Comments } from './feature/comments/component/comments/comments';
+// import { Comments } from './feature/comments/component/comments/comments';
 import { Timeline } from './feature/timeline/component/timeline/timeline';
 
 export const routes: Routes = [

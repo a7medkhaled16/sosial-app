@@ -53,7 +53,7 @@ this.authForm= this.fb.group({
 
   sumbite(){
     this.isloading=false
-    if(this.authForm.valid || !this.isloading){
+    if(this.authForm.valid){
       console.log(this.authForm.value);}
     
       const formVal = this.authForm.value;
